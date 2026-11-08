@@ -1,39 +1,21 @@
 public class SpecialRequest {
-    private String id;
-    private String targetId;
     private String type;
-    private String value;
-    private String classification;
+    private String description;
 
-    public SpecialRequest(String id, String targetId, String type, String value, String classification) {
-        this.id = id;
-        this.targetId = targetId;
+    public SpecialRequest(String type, String description) {
         this.type = type;
-        this.value = value;
-        this.classification = classification;
+        this.description = description;
     }
 
-    public String getId() {
-        return id;
-    }
-
-    public String getTargetId() {
-        return targetId;
+    public boolean appliesTo(Session s) {
+        return true;
     }
 
     public String getType() {
         return type;
     }
 
-    public String getValue() {
-        return value;
-    }
-
-    public String getClassification() {
-        return classification;
-    }
-
-    public boolean isMandatory() {
-        return "MANDATORY".equalsIgnoreCase(classification);
+    public String getDescription() {
+        return description;
     }
 }
