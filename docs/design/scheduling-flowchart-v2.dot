@@ -1,0 +1,37 @@
+digraph Flow {
+ graph [rankdir=TB,nodesep=0.32,ranksep=0.28,pad=0.12,bgcolor="white",splines=polyline];
+ node [fontname="Arial",fontsize=12,shape=box,style=solid,color="#4b5563",margin="0.12,0.07"];
+ edge [fontname="Arial",fontsize=11,color="#64748b",arrowsize=0.65];
+ start [shape=oval,label="Start generation"];
+ load [shape=parallelogram,style=solid,label="Load and validate input data\nFR-01, 02, 09-11, 29, 30, 37"];
+ usable [shape=diamond,style=solid,label="Usable data?"];
+ inputerr [shape=parallelogram,style=solid,label="Show loading errors\nPreserve prior data; return to\nmenu"];
+ prep [label="Identify mandatory fixed-time\nsessions\nOrder fixed sessions first,\nthen others"];
+ more [shape=diamond,style=solid,label="Another session?"];
+ select [label="Select unscheduled session\nClear best candidate and\nfailure reasons"];
+ times [label="Build permitted start times\nRespect fixed time and block\nduration"];
+ hastime [shape=diamond,style=solid,label="Another start time?"];
+ time [label="Select next start time\nBuild permitted rooms by type\nand capacity"];
+ hasroom [shape=diamond,style=solid,label="Another room?"];
+ room [label="Select next room"];
+ check [label="Check HC-01 to HC-09\nAcross every hour of the block"];
+ valid [shape=diamond,style=solid,label="Hard rules satisfied?"];
+ fail [label="Record conflict causes\nTry another room or time"];
+ soft [label="Evaluate soft warnings and gap\nslots\nKeep candidate if better than\ncurrent best"];
+ best [shape=diamond,style=solid,label="Valid candidate found?"];
+ assign [label="Record best assignment\nRefresh all soft warnings\n(FR-36)"];
+ unsched [label="Record unscheduled session\nClassify NO ROOM / CONSTRAINT\nRetain detected reasons"];
+ report [shape=parallelogram,style=solid,label="Display timetables, unscheduled\nsessions\nand warnings; allow exports\n(FR-38)"];
+ end [shape=oval,label="End generation; return to menu"];
+ start -> load -> usable;
+ usable -> prep [label="Yes"]; usable -> inputerr [label="No"];inputerr -> end;
+ prep -> more;more -> select [label="Yes"];more -> report [label="No"];
+ select -> times -> hastime;
+ hastime -> time [label="Yes"];hastime -> best [label="No"];
+ time -> hasroom;hasroom -> room [label="Yes"];hasroom -> hastime [label="No"];
+ room -> check -> valid;valid -> soft [label="Yes"];valid -> fail [label="No"];
+ soft -> hasroom;fail -> hasroom;
+ best -> assign [label="Yes"];best -> unsched [label="No"];
+ assign -> more;unsched -> more;
+ report -> end;
+}
