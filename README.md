@@ -8,7 +8,7 @@ Team 10
 | Name Surname | GitHub |
 |---|---|
 | Ayşenur Özmen | [@aysenur-ozmen] |
-| Irmak Nayır | [@irmaknayir] |
+| Irmak Nayır | [@Irmak-Nayir] |
 
 ## Requirements
 - Java 21
@@ -18,3 +18,4 @@ From the repository root:
 ```bash
 javac -d out src/*.java
 java -cp out Main
+```
