@@ -2,18 +2,17 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Instructor {
+
     private String id;
     private String name;
-    private List<TimeSlot> availability;
+    private List<TimeSlot> unavailable;
+    private List<TimeSlot> preferred;
 
     public Instructor(String id, String name) {
         this.id = id;
         this.name = name;
-        this.availability = new ArrayList<>();
-    }
-
-    public boolean isAvailable(TimeSlot t) {
-        return true;
+        this.unavailable = new ArrayList<>();
+        this.preferred = new ArrayList<>();
     }
 
     public String getId() {
@@ -24,7 +23,20 @@ public class Instructor {
         return name;
     }
 
-    public List<TimeSlot> getAvailability() {
-        return availability;
+    public List<TimeSlot> getUnavailable() {
+        return unavailable;
+    }
+
+    public List<TimeSlot> getPreferred() {
+        return preferred;
+    }
+
+    public boolean isAvailable(TimeSlot slot) {
+        for (TimeSlot blocked : unavailable) {
+            if (blocked.overlaps(slot)) {
+                return false;
+            }
+        }
+        return true;
     }
 }

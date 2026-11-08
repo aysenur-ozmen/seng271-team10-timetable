@@ -4,47 +4,82 @@ import java.util.List;
 import java.util.Map;
 
 public class Timetable {
+
+    private ConstraintChecker checker;
     private List<Session> scheduled;
     private Map<Session, String> unscheduled;
     private List<String> warnings;
-    private ConstraintChecker checker;
+    private List<String> inputWarnings;
+    private List<String> lastViolations;
 
     public Timetable() {
-        this.scheduled = new ArrayList<>();
-        this.unscheduled = new HashMap<>();
-        this.warnings = new ArrayList<>();
-        this.checker = new ConstraintChecker();
+        checker = new ConstraintChecker();
+        scheduled = new ArrayList<>();
+        unscheduled = new HashMap<>();
+        warnings = new ArrayList<>();
+        inputWarnings = new ArrayList<>();
+        lastViolations = new ArrayList<>();
     }
 
-    public void assign(Session s, TimeSlot t, Room r) {
-        scheduled.add(s);
+    // Only call after the candidate passes hard checks.
+    public void assign(Session session, TimeSlot slot, Room room) {
+        session.setSlot(slot);
+        session.setRoom(room);
+
+        if (!scheduled.contains(session)) {
+            scheduled.add(session);
+        }
+
+        unscheduled.remove(session);
     }
 
-    public void remove(Session s) {
-        scheduled.remove(s);
+    public boolean move(Session session, TimeSlot slot, Room room) {
+        lastViolations.clear();
+        lastViolations.add(
+                "Manual move validation is not implemented yet."
+        );
+
+        // Preserve the original assignment.
+        return false;
     }
 
-    public boolean move(Session s, TimeSlot t, Room r) {
-        return true;
+    public void remove(Session session) {
+        if (!scheduled.remove(session)) {
+            return;
+        }
+
+        session.setRoom(null);
+        session.setSlot(null);
+        unscheduled.put(session, "Assignment removed manually.");
+        refreshWarnings();
     }
 
     public void refreshWarnings() {
-        System.out.println("Refreshing warnings...");
+        // Full soft constraint checking will be added later.
+        System.out.println(
+                "Warning recalculation is not implemented yet."
+        );
     }
 
-    public String getViolationDetails(Session s) {
-        return unscheduled.get(s);
+    public void setInputWarnings(List<String> inputWarnings) {
+        this.inputWarnings = new ArrayList<>(inputWarnings);
+    }
+
+    public List<String> getLastViolations() {
+        return new ArrayList<>(lastViolations);
     }
 
     public List<Session> getScheduled() {
-        return scheduled;
+        return new ArrayList<>(scheduled);
     }
 
     public Map<Session, String> getUnscheduled() {
-        return unscheduled;
+        return new HashMap<>(unscheduled);
     }
 
     public List<String> getWarnings() {
-        return warnings;
+        List<String> result = new ArrayList<>(inputWarnings);
+        result.addAll(warnings);
+        return result;
     }
 }
