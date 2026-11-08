@@ -1,2 +1,20 @@
-# seng271-team10-timetable
-Department Course Timetable Management System- SENG 271 Team 10
+# Department Course Timetable Management System
+
+Department Course Timetable Management System for SENG 271.
+
+## Team
+Team 10
+
+| Name Surname | GitHub |
+|---|---|
+| Ayşenur Özmen | [@aysenur-ozmen] |
+| Irmak Nayır | [@irmaknayir] |
+
+## Requirements
+- Java 21
+
+## How to Compile and Run
+From the repository root:
+```bash
+javac -d out src/*.java
+java -cp out Main
