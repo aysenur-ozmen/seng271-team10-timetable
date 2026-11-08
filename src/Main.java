@@ -2,6 +2,10 @@ import java.util.Scanner;
 
 public class Main {
 
+    private DataLoader loader = new DataLoader();
+    private Scheduler scheduler = new Scheduler();
+    private ReportWriter writer = new ReportWriter();
+
     public static void main(String[] args) {
         Main application = new Main();
         application.showMenu();
