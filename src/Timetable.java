@@ -3,12 +3,12 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-public class TimeTable {
+public class Timetable {
     private List<Session> scheduled;
     private Map<Session, String> unscheduled;
     private List<String> warnings;
 
-    public TimeTable() {
+    public Timetable() {
         this.scheduled = new ArrayList<>();
         this.unscheduled = new HashMap<>();
         this.warnings = new ArrayList<>();

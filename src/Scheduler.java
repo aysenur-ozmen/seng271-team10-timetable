@@ -7,8 +7,8 @@ public class Scheduler {
         this.checker = new ConstraintChecker();
     }
 
-    public TimeTable generate(List<Course> c, List<Room> r) {
-        TimeTable timetable = new TimeTable();
+    public Timetable generate(List<Course> c, List<Room> r) {
+        Timetable timetable = new Timetable();
         System.out.println("Generating timetable...");
         return timetable;
     }
