@@ -1,0 +1,6 @@
+id,type,capacity,unavailablePeriods
+A101,Classroom,50,-
+A102,Classroom,40,Mon:09-11
+A103,Classroom,35,-
+B201,Laboratory,45,-
+B202,Laboratory,30,Fri:15-17

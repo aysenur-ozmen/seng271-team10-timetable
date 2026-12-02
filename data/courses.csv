@@ -1,0 +1,9 @@
+code,title,year,instructorId,theoryHours,labHours,students
+SENG101,Introduction to Programming,1,I01,3,2,40
+MATH101,Calculus I,1,I02,3,0,45
+SENG201,Object Oriented Programming,2,I01,3,2,35
+SENG271,Software Engineering,2,I03,3,0,40
+SENG301,Database Systems,3,I04,3,2,30
+SENG302,Operating Systems,3,I02,3,0,35
+SENG401,Software Project,4,I03,2,2,25
+SENG402,Computer Networks,4,I04,3,2,30
