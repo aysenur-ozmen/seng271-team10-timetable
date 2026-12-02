@@ -5,6 +5,7 @@ public class Main {
     private DataLoader loader = new DataLoader();
     private Scheduler scheduler = new Scheduler();
     private ReportWriter writer = new ReportWriter();
+    private Timetable timetable;
 
     public static void main(String[] args) {
         Main application = new Main();
@@ -73,6 +74,25 @@ public class Main {
     }
 
     public void generateTimetable() {
-        System.out.println("Timetable generation is not implemented yet.");
+
+        if (loader.getCourses().isEmpty()) {
+            System.out.println("Please load input data first.");
+            return;
+        }
+
+        scheduler.setRequests(loader.getRequests());
+
+        timetable = scheduler.generate(
+                loader.getCourses(),
+                loader.getRooms()
+        );
+
+        timetable.setInputWarnings(loader.getWarnings());
+
+        System.out.println("Timetable generated successfully.");
+        System.out.println("Assigned sessions: "
+                + timetable.getScheduled().size());
+        System.out.println("Unassigned sessions: "
+                + timetable.getUnscheduled().size());
     }
 }
