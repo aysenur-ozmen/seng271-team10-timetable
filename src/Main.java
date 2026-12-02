@@ -42,7 +42,10 @@ public class Main {
                     break;
 
                 case "1":
-                    if (loader.load("data")) {
+                    System.out.print("Enter data folder (data or test-data): ");
+                    String directory = scanner.nextLine().trim();
+                    if (loader.load(directory)) {
+                        timetable = null;
                         System.out.println("Data loaded successfully.");
                         System.out.println("Courses: " + loader.getCourses().size());
                         System.out.println("Instructors: " + loader.getInstructors().size());
@@ -57,7 +60,27 @@ public class Main {
                     }
                     break;
                 case "3":
+                    if (timetable == null) {
+                        System.out.println("Please generate a timetable first.");
+                    } else {
+                        System.out.print("Enter year (1-4): ");
+                        String year = scanner.nextLine();
+
+                        if (year.matches("[1-4]")) {
+                            writer.showYear(timetable, Integer.parseInt(year));
+                        } else {
+                            System.out.println("Invalid year.");
+                        }
+                    }
+                    break;
+
                 case "4":
+                    if (timetable == null) {
+                        System.out.println("Please generate a timetable first.");
+                    } else {
+                        writer.showProblems(timetable);
+                    }
+                    break;
                 case "5":
                 case "6":
                 case "7":
