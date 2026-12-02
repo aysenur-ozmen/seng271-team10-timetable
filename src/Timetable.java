@@ -82,4 +82,10 @@ public class Timetable {
         result.addAll(warnings);
         return result;
     }
+    public void markUnscheduled(Session session, String reason) {
+        scheduled.remove(session);
+        session.setRoom(null);
+        session.setSlot(null);
+        unscheduled.put(session, reason);
+    }
 }
