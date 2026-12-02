@@ -1,70 +1,83 @@
 # Department Course Timetable Management System
 
-SENG 271 term project — Team 10.
+SENG 271 Term Project — Team 10
 
-## Team
+## Team Members
 
 | Member | GitHub |
 |---|---|
-| Ayşenur Özmen | https://github.com/aysenur-ozmen |
-| Irmak Nayır | https://github.com/Irmak-Nayir |
+| Ayşenur Özmen | @aysenur-ozmen |
+| Irmak Nayır | @Irmak-Nayir |
 
 ## Requirements
 
 - JDK 21
+- IntelliJ IDEA or a terminal
 
 ## Compile and Run
 
-Open a terminal in the repository root and run:
+Run these commands from the project root:
 
 ```bash
 javac -d out src/*.java
 java -cp out Main
 ```
 
-Alternatively, open the project in IntelliJ IDEA, select JDK 21
-and run Main.java.
+## How to Use
 
-## Current Status
+1. Select option 1 to load input data.
+2. Enter `data` for the normal dataset.
+3. Select option 2 to generate the timetable.
+4. Select option 3 and enter a year between 1 and 4.
+5. Select option 4 to view scheduling problems.
+6. Select option 0 to exit.
 
-Code v1 is the initial Java project skeleton for Checkpoint 1.
+## Input Files
 
-Included:
-- 12 classes following the SDD v2 structure
-- Console menu with invalid input handling and normal exit
-- Domain model relationships
-- Time slot overlap checks
-- Room and instructor availability checks
+- courses.csv
+- instructors.txt
+- rooms.csv
+- constraints.txt
 
-Not implemented yet:
-- CSV and TXT input processing
-- Automatic scheduling and full constraint checking
-- Manual assignment moves
-- Result export and classroom request drafts
+The application supports CSV and TXT input formats.
+
+## Development Progress
+
+- Code v1: Java skeleton and console menu.
+- Code v2: Input processing and object creation.
+- Code v3: Automatic scheduling and constraint checks.
+- Code v4: Year timetable display and unassigned session reports.
+
+## Test Results
+
+Normal dataset (`data`):
+- 8 courses
+- 13 assigned sessions
+- 0 unassigned sessions
+
+Capacity test dataset (`test-data`):
+- 9 courses
+- 13 assigned sessions
+- 1 unassigned session
+- TEST101-T: NO ROOM
+
+## Planned Improvements
+
+- Advanced soft constraint handling
+- Manual assignment modification
 - Full warning recalculation
-
-Menu options may display "Not implemented yet."
-Enter 0 to exit.
+- Result export
+- Classroom request drafts
 
 ## Documentation
 
-- SRS v1: docs/requirements/SRS-v1.pdf
-- SRS v2: docs/requirements/SRS-v2.pdf
-- SDD v1: docs/design/SDD-v1.pdf
-- SDD v2: docs/design/SDD-v2.pdf
-- Class diagram source: docs/design/class-diagram-v2.dot
-- Flowchart source: docs/design/scheduling-flowchart-v2.dot
-- Checkpoint report: docs/checkpoints/Checkpoint-1-Report.pdf
+- SRS: docs/requirements/SRS-v2.pdf
+- SDD: docs/design/SDD-v2.pdf
+- Checkpoint 1: docs/checkpoints/Checkpoint-1-Report.pdf
 - Team agreement: docs/team-agreement.md
-
-## Validation
-
-The Java skeleton was compiled using Java 21.
-Menu selection, invalid input and normal exit were checked.
-Full scheduling functionality has not been tested.
 
 ## AI Assistance
 
-ChatGPT assisted with document drafts, class skeletons,
-explanations and troubleshooting. Both members are responsible
-for reviewing, understanding and explaining the submitted work.
+ChatGPT assisted with code development, documentation,
+explanations and troubleshooting. Both members review,
+test and take responsibility for the submitted work.
