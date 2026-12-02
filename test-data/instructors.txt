@@ -1,0 +1,4 @@
+I01|Dr. Aydin|Mon:09-11|Tue:09-12
+I02|Dr. Kaya|Fri:09-17|Wed:09-12
+I03|Dr. Demir|Tue:13-15|Thu:09-12
+I04|Dr. Yilmaz|-|-
