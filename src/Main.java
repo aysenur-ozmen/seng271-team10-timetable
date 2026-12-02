@@ -41,6 +41,20 @@ public class Main {
                     break;
 
                 case "1":
+                    if (loader.load("data")) {
+                        System.out.println("Data loaded successfully.");
+                        System.out.println("Courses: " + loader.getCourses().size());
+                        System.out.println("Instructors: " + loader.getInstructors().size());
+                        System.out.println("Rooms: " + loader.getRooms().size());
+                        System.out.println("Requests: " + loader.getRequests().size());
+                    } else {
+                        System.out.println("Data loading failed.");
+                    }
+
+                    for (String warning : loader.getWarnings()) {
+                        System.out.println(warning);
+                    }
+                    break;
                 case "3":
                 case "4":
                 case "5":
