@@ -1,0 +1,40 @@
+# Software Design Document
+
+**SENG 271 · Department Course Timetable Management System · Team 10**  
+Ayşenur Özmen and Irmak Nayır
+
+## 1. Architecture
+
+The Java 21 application runs as a console program. `Main` routes each menu choice to input loading, scheduling, timetable modification or reporting. The application keeps the current timetable in memory. `ReportWriter` writes human-readable text files under `output`.
+
+| Class | Responsibility |
+|---|---|
+| `Main` | Reads menu choices, validates user selections and invokes application operations. |
+| `DataLoader` | Parses the four input files, validates rows and constructs linked model objects. |
+| `Course`, `Instructor`, `Room` | Hold course data and resource properties, availability and preferences. |
+| `Session`, `TimeSlot` | Represent a theory or lab session and its day, start and duration. |
+| `SpecialRequest` | Holds the target, type, value and classification of an input request. |
+| `Scheduler` | Orders sessions, evaluates candidate room/time combinations and assigns the best valid candidate. |
+| `ConstraintChecker` | Checks hard violations and counts implemented soft warnings. |
+| `Timetable` | Tracks assigned and unassigned sessions, validates manual moves and updates warnings after manual changes. |
+| `ReportWriter` | Displays schedules and problems, writes draft requests and exports timetable results. |
+| `ConstraintTest` | Exercises representative conflict and valid-placement cases. |
+
+![Final UML class diagram](final-class-diagram.png)
+
+## 2. Automatic scheduling
+
+The scheduler creates theory and lab sessions from the course durations. Sessions with mandatory fixed times take priority, followed by longer sessions, larger groups and session ID. For each session, the scheduler considers suitable room and time combinations, discards hard-constraint violations and compares soft warning counts. It keeps the first valid candidate among equal scores. If no room meets type and capacity it records `NO ROOM`. If suitable rooms exist but no placement passes the checks, it records `CONSTRAINT`.
+
+![Final scheduling flowchart](final-scheduling-flowchart.png)
+
+## 3. Manual changes and output
+
+- **Move:** `Main` builds the proposed `TimeSlot` with the original duration. `Timetable.move` checks the proposal while excluding the old placement of that same session. It updates the room and slot only after validation.
+- **Remove:** `Timetable.remove` clears the selected session's room and slot and stores the reason `Assignment removed manually.`.
+- **Classroom request:** `Main` selects an unassigned session. `ReportWriter.createEmail` formats its details and `saveEmail` writes the draft to a local file.
+- **Export:** `ReportWriter.exportResults` writes four year-group sections, unassigned reasons and available warnings to `output/timetable-results.txt`.
+
+## 4. Verification and limitations
+
+See [Final Project Report](../Final-Project-Report.md) for the test matrix and output examples. The greedy scheduler does not backtrack to reconsider prior placements. Advanced preferences and full warning handling remain open. Earlier design: [SDD v2](SDD-v2.pdf).
