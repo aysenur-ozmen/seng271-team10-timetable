@@ -82,10 +82,12 @@ Capacity test dataset (`test-data`):
 
 ## Documentation
 
-- SRS: docs/requirements/SRS-v2.pdf
-- SDD: docs/design/SDD-v2.pdf
-- Checkpoint 1: docs/checkpoints/Checkpoint-1-Report.pdf
-- Team agreement: docs/team-agreement.md
+- [Final Project Report](docs/Final-Project-Report.md)
+- [Final SRS](docs/requirements/SRS-Final.md)
+- [Final SDD](docs/design/SDD-Final.md)
+- [Checkpoint 1 Report](docs/checkpoints/Checkpoint-1-Report.pdf)
+- [Checkpoint 2 Report](docs/checkpoints/Checkpoint-2-Report.pdf)
+- [Team Agreement](docs/team-agreement.md)
 
 ## AI Assistance
 
