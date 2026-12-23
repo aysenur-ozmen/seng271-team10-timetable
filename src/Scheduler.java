@@ -44,6 +44,7 @@ public class Scheduler {
             TimeSlot bestSlot = null;
             Room bestRoom = null;
             int bestScore = Integer.MAX_VALUE;
+            int bestGapChange = Integer.MAX_VALUE;
             Set<String> reasons = new LinkedHashSet<>();
             boolean suitableRoomExists = false;
 
@@ -78,9 +79,11 @@ public class Scheduler {
                         }
 
                         int score = checker.candidateWarningCount(session, slot, room, timetable);
+                        int gapChange = timetable.addedGapHours(session.getCourse().getYear(), slot);
 
-                        if (score < bestScore) {
+                        if (score < bestScore || (score == bestScore && gapChange < bestGapChange)) {
                             bestScore = score;
+                            bestGapChange = gapChange;
                             bestSlot = slot;
                             bestRoom = room;
                         }

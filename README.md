@@ -67,18 +67,14 @@ Capacity test dataset (`test-data`):
 - Option 6 removes an assignment and lists it under scheduling problems.
 - Option 7 creates and saves a classroom request email draft.
 - Option 8 displays the timetable and exports it to `output/timetable-results.txt`.
+- The scheduler considers instructor hours, preferred times and rooms, and theory-before-lab order. It also tries to reduce gaps between classes for the same year group.
+- Available scheduling warnings are recalculated after generation, moves and removals.
 
 ## Demo Inputs
 
 - Load `data` and generate the timetable to see 13 assigned sessions.
 - Load `test-data` and generate the timetable to see `TEST101-T`
   reported as `NO ROOM`. Use option 7 to create its classroom request draft.
-
-## Planned Improvements
-
-- Advanced soft constraint handling
-- Full warning recalculation
-
 
 ## Documentation
 

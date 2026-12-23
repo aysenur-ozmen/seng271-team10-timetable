@@ -21,7 +21,7 @@ The Java console application generates a weekly course timetable from department
 | 8 | Display all four year groups and export the timetable, unassigned sessions and available warnings. |
 | 0 | Exit the application. |
 
-The timetable uses Monday to Friday, from 09:00 to 17:00. An assignment must fit the session duration, room capacity and room type. It must respect instructor and room availability, mandatory fixed times and specific rooms, and avoid room, instructor and year-group overlaps. Instructor preferred hours, requested times and rooms, and theory-before-laboratory order influence candidate ranking. A course-specific exception can allow a laboratory to precede theory.
+The timetable uses Monday to Friday, from 09:00 to 17:00. An assignment must fit the session duration, room capacity and room type. It must respect instructor and room availability, mandatory fixed times and specific rooms, and avoid room, instructor and year-group overlaps. Instructor preferred hours, requested times and rooms, and theory-before-laboratory order influence candidate ranking. A course-specific exception can allow a laboratory to precede theory. The scheduler also considers gaps between classes in each year group.
 
 ## 3. Final design
 
@@ -31,7 +31,7 @@ The timetable uses Monday to Friday, from 09:00 to 17:00. An assignment must fit
 
 ### Scheduling algorithm
 
-The greedy scheduler handles mandatory fixed-time sessions first. It then orders sessions by decreasing duration, decreasing student count and course code, with theory before the same course’s lab when those priorities tie. For each session, it considers room and time combinations. It rejects candidates that violate hard constraints, then selects the valid candidate with the fewest soft warnings. The first candidate wins a tie. The scheduler considers the order of theory and laboratory when evaluating whichever session is placed second. It reports unmet preferences after generation and refreshes them after a manual change. A session remains unassigned with `NO ROOM` if no room meets its capacity and type, or with `CONSTRAINT` if suitable rooms exist but all placements violate constraints.
+The greedy scheduler handles mandatory fixed-time sessions first. It then orders sessions by decreasing duration, decreasing student count and course code, with theory before the same course’s lab when those priorities tie. For each session, it considers room and time combinations. It rejects candidates that violate hard constraints, then selects the valid candidate with the fewest soft warnings. Among candidates with equal warning counts, it prefers the one that adds the fewest gap hours to that year group on that day. A candidate can reduce gap hours by filling an existing gap. The first candidate wins if both measures tie. The scheduler considers the order of theory and laboratory when evaluating whichever session is placed second. It reports unmet preferences after generation and refreshes them after a manual change. A session remains unassigned with `NO ROOM` if no room meets its capacity and type, or with `CONSTRAINT` if suitable rooms exist but all placements violate constraints.
 
 ![Final scheduling flowchart](design/final-scheduling-flowchart.png)
 
@@ -61,13 +61,18 @@ The following additional scenarios were run through the console menus with small
 | Lab fixed at Monday 12:00–15:00 | Put theory before the already scheduled lab when feasible | Theory placed Monday 09:00–11:00 | Pass |
 | Lab fixed at Monday 09:00–12:00 | Keep a valid placement and report the unmet order preference | Theory followed the lab and menu 4 showed one SC-01 warning. Removing theory cleared it. | Pass |
 | Permit lab before theory for the same course | Accept the order without an SC-01 warning | Lab preceded theory and SC-01 was absent | Pass |
+| An early slot leaves a gap before a fixed class | Prefer a slot adjacent to the fixed class | The flexible class was assigned Monday 12:00–14:00 before the fixed 14:00 class | Pass |
+| Two fixed sessions leave a three-hour gap | Use the open block for a valid three-hour class | The flexible class filled Monday 11:00–14:00 and no SC-03 warning appeared | Pass |
+| Mandatory times create a three-hour gap | Keep both fixed times and report the gap | Menu 4 and the export reported three gap hours for Year 1 on Monday | Pass |
+| A manual move creates a gap and a second move closes it | Refresh the SC-03 warning after each valid move | The warning appeared after the first move and cleared after the second | Pass |
+| Invalid rows and unavailable instructor or room | Report invalid rows, reject unavailable times and preserve the placement | Loader reported both invalid rows. Moves were rejected with HC-07 and HC-09. | Pass |
 
 Sample outputs: [timetable export](../output/timetable-results.txt) and [classroom request draft](../output/classroom-request-TEST101-T.txt).
 
 ## 5. Limitations
 
 - The greedy scheduler does not revisit previous assignments to search for a better overall timetable.
-- Reducing gaps in student timetables (SC-03) remains outside candidate ranking.
+- Gap warnings count free hours between the first and last scheduled class for each year group on a day. Earlier placement decisions can leave gaps in the final timetable.
 - Classroom requests are written as drafts. The application does not send email.
 
 ## 6. Running and demonstrating

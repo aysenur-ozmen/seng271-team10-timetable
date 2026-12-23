@@ -24,17 +24,17 @@ The Java 21 application runs as a console program. `Main` routes each menu choic
 
 ## 2. Automatic scheduling
 
-The scheduler creates theory and lab sessions from the course durations. Sessions with mandatory fixed times take priority. The scheduler then orders sessions by decreasing duration, decreasing student count and course code, with theory before the same course’s lab when those priorities tie. For each session, the scheduler considers suitable room and time combinations, discards hard-constraint violations and compares soft warning counts. The count includes unmet instructor hours, preferred time and room requests, and an unmet theory-before-lab preference unless an exception allows the reverse order. The order is checked when the corresponding session is already assigned. The scheduler keeps the first valid candidate among equal scores. If no room meets type and capacity it records `NO ROOM`. If suitable rooms exist but no placement passes the checks, it records `CONSTRAINT`.
+The scheduler creates theory and lab sessions from the course durations. Sessions with mandatory fixed times take priority. The scheduler then orders sessions by decreasing duration, decreasing student count and course code, with theory before the same course’s lab when those priorities tie. For each session, the scheduler considers suitable room and time combinations, discards hard-constraint violations and compares soft warning counts. The count includes unmet instructor hours, preferred time and room requests, and an unmet theory-before-lab preference unless an exception allows the reverse order. The order is checked when the corresponding session is already assigned. For equal warning counts, the scheduler uses the change in daily gap hours for the session’s year group. Gap hours are the span between the first and last class minus teaching hours. A placement inside a gap can reduce that total. A final tie goes to the first valid candidate. If no room meets type and capacity it records `NO ROOM`. If suitable rooms exist but no placement passes the checks, it records `CONSTRAINT`.
 
 ![Final scheduling flowchart](final-scheduling-flowchart.png)
 
 ## 3. Manual changes and output
 
-- **Move:** `Main` builds the proposed `TimeSlot` with the original duration. `Timetable.move` checks the proposal while excluding the old placement of that same session. It updates the room and slot only after validation.
+- **Move:** `Main` builds the proposed `TimeSlot` with the original duration. `Timetable.move` checks the proposal while excluding the old placement of that same session. It updates the room and slot only after validation and recomputes preference and daily gap warnings.
 - **Remove:** `Timetable.remove` clears the selected session's room and slot and stores the reason `Assignment removed manually.`.
 - **Classroom request:** `Main` selects an unassigned session. `ReportWriter.createEmail` formats its details and `saveEmail` writes the draft to a local file.
 - **Export:** `ReportWriter.exportResults` writes four year-group sections, unassigned reasons and available warnings to `output/timetable-results.txt`.
 
 ## 4. Verification and limitations
 
-See [Final Project Report](../Final-Project-Report.md) for the test matrix and output examples. The greedy scheduler does not backtrack to reconsider prior placements. Reducing gaps in student timetables (SC-03) remains outside candidate ranking. Earlier design: [SDD v2](SDD-v2.pdf).
+See [Final Project Report](../Final-Project-Report.md) for the test matrix and output examples. The greedy scheduler does not backtrack to reconsider prior placements. Earlier design: [SDD v2](SDD-v2.pdf).

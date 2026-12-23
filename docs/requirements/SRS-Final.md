@@ -33,6 +33,7 @@ The department scheduling user loads course, instructor, room and request data i
 | SC-01 | Prefer theory before the corresponding lab when possible. A course-specific `LAB_BEFORE_THEORY` exception permits the reverse order. |
 | SC-02 | Prefer placements inside instructor preferred periods when feasible. |
 | Preferred time and room requests | Use preferred `FIXED_TIME` and `SPECIFIC_ROOM` requests when feasible. |
+| SC-03 | Among candidates with the same number of other preference warnings, prefer those that reduce or add fewer gaps within the year group’s day. Report remaining gaps by year group and day. |
 | Preference warnings | Report unmet preferences after generation and recalculate warnings after manual changes. |
 
 ## 4. Data and output formats
@@ -48,4 +49,4 @@ The project root contains the `data` and `test-data` example directories. Output
 
 ## 5. Acceptance evidence and known gaps
 
-See [Final Project Report](../Final-Project-Report.md) for verified scenarios. The normal dataset assigned 13 sessions. The capacity test left `TEST101-T` unassigned with `NO ROOM`. Reducing gaps in student timetables (SC-03) remains open. The classroom request is a saved draft. Earlier specification: [SRS v2](SRS-v2.pdf).
+See [Final Project Report](../Final-Project-Report.md) for verified scenarios. The normal dataset assigned 13 sessions. The capacity test left `TEST101-T` unassigned with `NO ROOM`. The classroom request is a saved draft. Earlier specification: [SRS v2](SRS-v2.pdf).

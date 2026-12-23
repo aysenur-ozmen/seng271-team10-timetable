@@ -1,6 +1,9 @@
+import java.time.DayOfWeek;
+import java.time.format.TextStyle;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 
 public class Timetable {
@@ -74,6 +77,41 @@ public class Timetable {
                 warnings.add(session.getId() + ": " + warning);
             }
         }
+
+        for (int year = 1; year <= 4; year++) {
+            for (int day = 0; day < 5; day++) {
+                int hours = gapHours(year, day, null);
+                if (hours > 0) {
+                    String dayName = DayOfWeek.of(day + 1).getDisplayName(TextStyle.FULL, Locale.ENGLISH);
+                    warnings.add("SC-03: Year " + year + " has " + hours
+                            + " hour(s) between classes on " + dayName);
+                }
+            }
+        }
+    }
+
+    public int addedGapHours(int year, TimeSlot candidate) {
+        int day = candidate.getDay();
+        return gapHours(year, day, candidate) - gapHours(year, day, null);
+    }
+
+    // Hard checks ensure that classes for the same year group do not overlap.
+    private int gapHours(int year, int day, TimeSlot candidate) {
+        int firstStart = candidate == null ? 17 : candidate.getStartHour();
+        int lastEnd = candidate == null ? 9 : candidate.endHour();
+        int teachingHours = candidate == null ? 0 : candidate.getDuration();
+
+        for (Session session : scheduled) {
+            TimeSlot slot = session.getSlot();
+            if (session.getCourse().getYear() != year || slot.getDay() != day) {
+                continue;
+            }
+            firstStart = Math.min(firstStart, slot.getStartHour());
+            lastEnd = Math.max(lastEnd, slot.endHour());
+            teachingHours += slot.getDuration();
+        }
+
+        return teachingHours == 0 ? 0 : lastEnd - firstStart - teachingHours;
     }
 
     public void setRequests(List<SpecialRequest> requests) {
