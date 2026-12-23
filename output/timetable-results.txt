@@ -1,0 +1,26 @@
+
+=== YEAR 1 TIMETABLE ===
+Wednesday 09:00-12:00 | MATH101-T | Calculus I | Room: A101
+Tuesday 09:00-12:00 | SENG101-T | Introduction to Programming | Room: A101
+Monday 14:00-16:00 | SENG101-L | Introduction to Programming | Room: B201
+
+=== YEAR 2 TIMETABLE ===
+Thursday 09:00-12:00 | SENG271-T | Software Engineering | Room: A101
+Monday 11:00-14:00 | SENG201-T | Object Oriented Programming | Room: A101
+Tuesday 12:00-14:00 | SENG201-L | Object Oriented Programming | Room: B201
+
+=== YEAR 3 TIMETABLE ===
+Wednesday 13:00-16:00 | SENG301-T | Database Systems | Room: A101
+Monday 14:00-17:00 | SENG302-T | Operating Systems | Room: A101
+Monday 09:00-11:00 | SENG301-L | Database Systems | Room: B201
+
+=== YEAR 4 TIMETABLE ===
+Tuesday 12:00-15:00 | SENG402-T | Computer Networks | Room: A101
+Monday 11:00-13:00 | SENG402-L | Computer Networks | Room: B201
+Monday 09:00-11:00 | SENG401-L | Software Project | Room: B202
+Tuesday 15:00-17:00 | SENG401-T | Software Project | Room: A101
+
+=== UNASSIGNED SESSIONS ===
+TEST101-T: NO ROOM: No suitable room.
+
+=== WARNINGS ===

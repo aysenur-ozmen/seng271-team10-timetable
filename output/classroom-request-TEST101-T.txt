@@ -1,0 +1,14 @@
+Subject: Classroom request for TEST101-T
+
+Dear Scheduling Office,
+
+Could you provide a suitable room for this session?
+
+Course: Capacity Test
+Session: TEST101-T
+Students: 100
+Required room type: Classroom
+Duration: 3 hour(s)
+
+Best regards,
+Department Scheduling Team
