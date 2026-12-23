@@ -88,10 +88,16 @@ public class Main {
                     removeAssignment(scanner);
                     break;
                 case "7":
-                case "8":
-                    System.out.println("Not implemented yet.");
+                    createClassroomRequest(scanner);
                     break;
-
+                case "8":
+                    if (timetable == null) {
+                        System.out.println("Please generate a timetable first.");
+                    } else {
+                        writer.showAll(timetable);
+                        writer.exportResults(timetable);
+                    }
+                    break;
                 default:
                     System.out.println(
                             "Invalid choice. Please enter a number from 0 to 8."
@@ -172,6 +178,33 @@ public class Main {
         }
 
         System.out.println("Assigned session not found.");
+    }
+    private void createClassroomRequest(Scanner scanner) {
+        if (timetable == null) {
+            System.out.println("Please generate a timetable first.");
+            return;
+        }
+
+        var unassigned = timetable.getUnscheduled();
+        if (unassigned.isEmpty()) {
+            System.out.println("No unassigned sessions.");
+            return;
+        }
+
+        writer.showProblems(timetable);
+        System.out.print("Session ID for classroom request: ");
+        String id = scanner.nextLine().trim();
+
+        for (Session session : unassigned.keySet()) {
+            if (session.getId().equalsIgnoreCase(id)) {
+                String draft = writer.createEmail(session);
+                System.out.println(draft);
+                writer.saveEmail(session, draft);
+                return;
+            }
+        }
+
+        System.out.println("Unassigned session not found.");
     }
     public void generateTimetable() {
 

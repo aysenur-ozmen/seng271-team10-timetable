@@ -80,14 +80,75 @@ public class ReportWriter {
     }
 
     public void exportResults(Timetable timetable) {
-        System.out.println("Export is not implemented yet.");
+        java.nio.file.Path folder = java.nio.file.Path.of("output");
+        java.nio.file.Path file = folder.resolve("timetable-results.txt");
+        StringBuilder report = new StringBuilder();
+
+        for (int year = 1; year <= 4; year++) {
+            report.append("\n=== YEAR ").append(year).append(" TIMETABLE ===\n");
+
+            for (Session session : timetable.getScheduled()) {
+                if (session.getCourse().getYear() == year) {
+                    TimeSlot slot = session.getSlot();
+                    report.append(String.format(
+                            "%s %02d:00-%02d:00 | %s | %s | Room: %s%n",
+                            days[slot.getDay()],
+                            slot.getStartHour(),
+                            slot.endHour(),
+                            session.getId(),
+                            session.getCourse().getTitle(),
+                            session.getRoom().getId()));
+                }
+            }
+        }
+
+        report.append("\n=== UNASSIGNED SESSIONS ===\n");
+        if (timetable.getUnscheduled().isEmpty()) {
+            report.append("None\n");
+        }
+        timetable.getUnscheduled().forEach((session, reason) ->
+                report.append(session.getId()).append(": ").append(reason).append('\n'));
+
+        report.append("\n=== WARNINGS ===\n");
+        for (String warning : timetable.getWarnings()) {
+            report.append(warning).append('\n');
+        }
+
+        try {
+            java.nio.file.Files.createDirectories(folder);
+            java.nio.file.Files.writeString(file, report.toString());
+            System.out.println("Results exported to: " + file.toAbsolutePath());
+        } catch (java.io.IOException e) {
+            System.out.println("Could not export results: " + e.getMessage());
+        }
     }
 
     public String createEmail(Session session) {
-        return "Email draft is not implemented yet.";
+        Course course = session.getCourse();
+
+        return "Subject: Classroom request for " + session.getId() + "\n\n"
+                + "Dear Scheduling Office,\n\n"
+                + "Could you provide a suitable room for this session?\n\n"
+                + "Course: " + course.getTitle() + "\n"
+                + "Session: " + session.getId() + "\n"
+                + "Students: " + course.getStudents() + "\n"
+                + "Required room type: " + session.getRequiredRoomType() + "\n"
+                + "Duration: " + session.getDuration() + " hour(s)\n\n"
+                + "Best regards,\n"
+                + "Department Scheduling Team\n";
     }
 
     public void saveEmail(Session session, String text) {
-        System.out.println("Email saving is not implemented yet.");
+        java.nio.file.Path folder = java.nio.file.Path.of("output");
+        String safeId = session.getId().replaceAll("[^a-zA-Z0-9_-]", "_");
+        java.nio.file.Path file = folder.resolve("classroom-request-" + safeId + ".txt");
+
+        try {
+            java.nio.file.Files.createDirectories(folder);
+            java.nio.file.Files.writeString(file, text);
+            System.out.println("Email draft saved to: " + file.toAbsolutePath());
+        } catch (java.io.IOException e) {
+            System.out.println("Could not save the email draft: " + e.getMessage());
+        }
     }
 }
