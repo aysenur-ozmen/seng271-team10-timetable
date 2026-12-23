@@ -27,46 +27,13 @@ The timetable uses Monday to Friday, from 09:00 to 17:00. An assignment must fit
 
 `Main` handles menu input. `DataLoader` reads the selected folder. `Scheduler` constructs the timetable using `ConstraintChecker`. `Timetable` stores assigned sessions, unassigned reasons and warnings. `ReportWriter` displays results and writes files.
 
-```mermaid
-classDiagram
-direction TB
-Main --> DataLoader
-Main --> Scheduler
-Main --> Timetable
-Main --> ReportWriter
-Scheduler --> ConstraintChecker
-Scheduler ..> Timetable : creates
-Timetable --> ConstraintChecker : validates moves
-Timetable --> Session : tracks
-ConstraintChecker --> SpecialRequest : checks
-ReportWriter ..> Timetable : reads
-Session --> Course
-Course --> Instructor
-Session --> "0..1" Room
-Session --> "0..1" TimeSlot
-```
+![Final UML class diagram](design/final-class-diagram.png)
 
 ### Scheduling algorithm
 
 The greedy scheduler handles mandatory fixed-time sessions first. It then orders sessions by decreasing duration, decreasing student count and session ID. For each session, it considers room and time combinations. It rejects candidates that violate hard constraints, then selects the valid candidate with the fewest soft warnings. The first candidate wins a tie. A session remains unassigned with `NO ROOM` if no room meets its capacity and type, or with `CONSTRAINT` if suitable rooms exist but all placements violate constraints.
 
-```mermaid
-flowchart TD
-    A(["Start"]) --> B["Create and sort sessions"]
-    B --> C{"More sessions?"}
-    C -->|Yes| D["Select next session"]
-    D --> E{"More candidates?"}
-    E -->|Yes| F{"Passes hard checks?"}
-    F -->|No| E
-    F -->|Yes| G["Compare soft warning count"]
-    G --> E
-    E -->|No| H{"Valid candidate found?"}
-    H -->|Yes| I["Assign best candidate"]
-    H -->|No| J["Record unassigned reason"]
-    I --> C
-    J --> C
-    C -->|No| K(["Return timetable"])
-```
+![Final scheduling flowchart](design/final-scheduling-flowchart.png)
 
 For a manual move, the application checks the proposed full time block against the current timetable while ignoring the session's own old allocation. An invalid move preserves the original room and time. A valid move updates the assignment and recalculates the implemented soft warnings.
 
