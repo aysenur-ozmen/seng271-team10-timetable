@@ -61,13 +61,24 @@ Capacity test dataset (`test-data`):
 - 1 unassigned session
 - TEST101-T: NO ROOM
 
+## Final Version Features
+
+- Option 5 moves an assignment after checking scheduling constraints.
+- Option 6 removes an assignment and lists it under scheduling problems.
+- Option 7 creates and saves a classroom request email draft.
+- Option 8 displays the timetable and exports it to `output/timetable-results.txt`.
+
+## Demo Inputs
+
+- Load `data` and generate the timetable to see 13 assigned sessions.
+- Load `test-data` and generate the timetable to see `TEST101-T`
+  reported as `NO ROOM`. Use option 7 to create its classroom request draft.
+
 ## Planned Improvements
 
 - Advanced soft constraint handling
-- Manual assignment modification
 - Full warning recalculation
-- Result export
-- Classroom request drafts
+
 
 ## Documentation
 
