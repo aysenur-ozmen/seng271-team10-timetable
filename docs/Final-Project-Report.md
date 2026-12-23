@@ -17,7 +17,7 @@ The Java console application generates a weekly course timetable from department
 | 3–4 | Display a timetable by year group and list scheduling problems. |
 | 5 | Validate a proposed move, preserve the original assignment on rejection, and display the updated year timetable on success. |
 | 6 | Remove an assignment and record the session as manually unassigned. |
-| 7 | Create and save a classroom request text draft for a selected unassigned session. |
+| 7 | Create and save a classroom request draft for a selected unassigned session. Include its requested day and time when a time request exists. |
 | 8 | Display all four year groups and export the timetable, unassigned sessions and available warnings. |
 | 0 | Exit the application. |
 
@@ -49,6 +49,7 @@ Compiled with Java 21. All seven cases in `ConstraintTest` passed, covering a va
 | Remove `SENG101-T` using option 6 | Report manual removal under option 4 | `Assignment removed manually.` displayed | Pass |
 | Generate with `test-data` | Report the session without a suitable room | 13 assigned, 1 unassigned, `TEST101-T: NO ROOM` | Pass |
 | Request a classroom for `TEST101-T` | Display and save a draft | Draft written to `output/classroom-request-TEST101-T.txt` | Pass |
+| Request a classroom for a session with time requests | Show that session’s requested day and time in the preview and saved draft | Mandatory Tuesday 10:00–12:00 and preferred Thursday 15:00–17:00 were included. Another session’s preferred time was excluded. | Pass |
 | Export the test timetable | Save all year groups and the unassigned session | Export contains Years 1–4 and `TEST101-T: NO ROOM` | Pass |
 
 The following additional scenarios were run through the console menus with small input datasets.

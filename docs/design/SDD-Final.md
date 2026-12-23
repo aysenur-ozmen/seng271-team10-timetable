@@ -32,7 +32,7 @@ The scheduler creates theory and lab sessions from the course durations. Session
 
 - **Move:** `Main` builds the proposed `TimeSlot` with the original duration. `Timetable.move` checks the proposal while excluding the old placement of that same session. It updates the room and slot only after validation and recomputes preference and daily gap warnings.
 - **Remove:** `Timetable.remove` clears the selected session's room and slot and stores the reason `Assignment removed manually.`.
-- **Classroom request:** `Main` selects an unassigned session. `ReportWriter.createEmail` formats its details and `saveEmail` writes the draft to a local file.
+- **Classroom request:** `Main` selects an unassigned session. `ReportWriter.createEmail` formats the session details and any mandatory or preferred fixed-time requests. The same text is displayed in the console and written to a local file by `saveEmail`.
 - **Export:** `ReportWriter.exportResults` writes four year-group sections, unassigned reasons and available warnings to `output/timetable-results.txt`.
 
 ## 4. Verification and limitations

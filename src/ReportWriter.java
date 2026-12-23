@@ -1,4 +1,5 @@
 import java.util.*;
+import java.util.stream.Collectors;
 
 public class ReportWriter {
 
@@ -124,7 +125,21 @@ public class ReportWriter {
     }
 
     public String createEmail(Session session) {
+        return createEmail(session, List.of());
+    }
+
+    public String createEmail(Session session, List<SpecialRequest> requests) {
         Course course = session.getCourse();
+        String requestedTimes = requests.stream()
+                .filter(request -> "FIXED_TIME".equals(request.getType()) && request.appliesTo(session))
+                .map(request -> {
+                    String time = request.getValue().replaceFirst(
+                            "^([A-Za-z]{3}):([0-9]{2})-([0-9]{2})$", "$1 $2:00-$3:00");
+                    String priority = request.isMandatory() ? "mandatory" : "preferred";
+                    return "Requested time: " + time + " (" + priority + ")\n";
+                })
+                .distinct()
+                .collect(Collectors.joining());
 
         return "Subject: Classroom request for " + session.getId() + "\n\n"
                 + "Dear Scheduling Office,\n\n"
@@ -133,6 +148,7 @@ public class ReportWriter {
                 + "Session: " + session.getId() + "\n"
                 + "Students: " + course.getStudents() + "\n"
                 + "Required room type: " + session.getRequiredRoomType() + "\n"
+                + requestedTimes
                 + "Duration: " + session.getDuration() + " hour(s)\n\n"
                 + "Best regards,\n"
                 + "Department Scheduling Team\n";

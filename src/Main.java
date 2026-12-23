@@ -197,7 +197,7 @@ public class Main {
 
         for (Session session : unassigned.keySet()) {
             if (session.getId().equalsIgnoreCase(id)) {
-                String draft = writer.createEmail(session);
+                String draft = writer.createEmail(session, loader.getRequests());
                 System.out.println(draft);
                 writer.saveEmail(session, draft);
                 return;

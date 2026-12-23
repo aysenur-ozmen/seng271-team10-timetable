@@ -17,7 +17,7 @@ The department scheduling user loads course, instructor, room and request data i
 | FR-04 | 4 | List unassigned sessions with reasons and display available warnings. |
 | FR-05 | 5 | Allow an assigned session to move to a proposed day, time and room only if hard constraints pass. Report violations and preserve the old placement if rejected. |
 | FR-06 | 6 | Remove a selected assigned session and report it as manually unassigned. |
-| FR-07 | 7 | Display and save a classroom request draft for the selected unassigned session, including its ID, course, size, room type and duration. |
+| FR-07 | 7 | Display and save a classroom request draft for the selected unassigned session, including its ID, course, size, room type, duration and requested time when applicable. |
 | FR-08 | 8 | Display all four year schedules and export assignments, unassigned reasons and available warnings to a text file. |
 | FR-09 | 0 | Exit the application. |
 
