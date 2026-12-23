@@ -35,12 +35,24 @@ public class Timetable {
 
     public boolean move(Session session, TimeSlot slot, Room room) {
         lastViolations.clear();
-        lastViolations.add(
-                "Manual move validation is not implemented yet."
-        );
+        if (!scheduled.contains(session)) {
+            lastViolations.add("Session is not assigned.");
+            return false;
+        }
+        if (slot.getDay() < 0 || slot.getDay() > 4
+                || slot.getStartHour() < 9 || slot.getStartHour() > 17) {
+            lastViolations.add("HC-04: Invalid working hours");
+            return false;
+        }
 
-        // Preserve the original assignment.
-        return false;
+        lastViolations.addAll(checker.hardViolations(session, slot, room, this, session));
+        if (!lastViolations.isEmpty()) {
+            return false;
+        }
+
+        assign(session, slot, room);
+        refreshWarnings();
+        return true;
     }
 
     public void remove(Session session) {
@@ -55,10 +67,17 @@ public class Timetable {
     }
 
     public void refreshWarnings() {
-        // Full soft constraint checking will be added later.
-        System.out.println(
-                "Warning recalculation is not implemented yet."
-        );
+        warnings.clear();
+        for (Session session : scheduled) {
+            for (String warning : checker.softWarnings(
+                    session, session.getSlot(), session.getRoom(), this, session)) {
+                warnings.add(session.getId() + ": " + warning);
+            }
+        }
+    }
+
+    public void setRequests(List<SpecialRequest> requests) {
+        checker.setRequests(requests);
     }
 
     public void setInputWarnings(List<String> inputWarnings) {

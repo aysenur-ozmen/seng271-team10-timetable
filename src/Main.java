@@ -82,6 +82,8 @@ public class Main {
                     }
                     break;
                 case "5":
+                    moveAssignment(scanner);
+                    break;
                 case "6":
                 case "7":
                 case "8":
@@ -94,6 +96,60 @@ public class Main {
                     );
             }
         }
+    }
+
+    private void moveAssignment(Scanner scanner) {
+        if (timetable == null) {
+            System.out.println("Please generate a timetable first.");
+            return;
+        }
+        if (timetable.getScheduled().isEmpty()) {
+            System.out.println("No assigned sessions to modify.");
+            return;
+        }
+
+        writer.showAll(timetable);
+        System.out.print("Session ID: ");
+        String sessionId = scanner.nextLine().trim();
+        Session session = timetable.getScheduled().stream()
+                .filter(item -> item.getId().equalsIgnoreCase(sessionId))
+                .findFirst().orElse(null);
+        if (session == null) {
+            System.out.println("Assigned session not found.");
+            return;
+        }
+
+        System.out.print("New day (1=Mon, 2=Tue, 3=Wed, 4=Thu, 5=Fri): ");
+        String day = scanner.nextLine().trim();
+        System.out.print("New start hour (9-16): ");
+        String hour = scanner.nextLine().trim();
+        if (!day.matches("[1-5]") || !hour.matches("0?9|1[0-6]")) {
+            System.out.println("Invalid day or start hour.");
+            return;
+        }
+
+        System.out.print("New room ID: ");
+        String roomId = scanner.nextLine().trim();
+        Room room = loader.getRooms().stream()
+                .filter(item -> item.getId().equalsIgnoreCase(roomId))
+                .findFirst().orElse(null);
+        if (room == null) {
+            System.out.println("Room not found.");
+            return;
+        }
+
+        TimeSlot slot = new TimeSlot(Integer.parseInt(day) - 1,
+                Integer.parseInt(hour), session.getDuration());
+        if (!timetable.move(session, slot, room)) {
+            System.out.println("Move rejected. Original assignment kept.");
+            for (String violation : timetable.getLastViolations()) {
+                System.out.println(violation);
+            }
+            return;
+        }
+
+        System.out.println("Assignment moved successfully.");
+        writer.showYear(timetable, session.getCourse().getYear());
     }
 
     public void generateTimetable() {
@@ -110,6 +166,7 @@ public class Main {
                 loader.getRooms()
         );
 
+        timetable.setRequests(loader.getRequests());
         timetable.setInputWarnings(loader.getWarnings());
 
         System.out.println("Timetable generated successfully.");
