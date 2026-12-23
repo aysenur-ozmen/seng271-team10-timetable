@@ -220,7 +220,6 @@ public class Main {
                 loader.getRooms()
         );
 
-        timetable.setRequests(loader.getRequests());
         timetable.setInputWarnings(loader.getWarnings());
 
         System.out.println("Timetable generated successfully.");

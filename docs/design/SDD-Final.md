@@ -15,8 +15,8 @@ The Java 21 application runs as a console program. `Main` routes each menu choic
 | `Session`, `TimeSlot` | Represent a theory or lab session and its day, start and duration. |
 | `SpecialRequest` | Holds the target, type, value and classification of an input request. |
 | `Scheduler` | Orders sessions, evaluates candidate room/time combinations and assigns the best valid candidate. |
-| `ConstraintChecker` | Checks hard violations and counts implemented soft warnings. |
-| `Timetable` | Tracks assigned and unassigned sessions, validates manual moves and updates warnings after manual changes. |
+| `ConstraintChecker` | Checks hard violations, evaluates scheduling preferences and supplies warning messages. |
+| `Timetable` | Tracks assigned and unassigned sessions, validates manual moves and updates warnings after generation and manual changes. |
 | `ReportWriter` | Displays schedules and problems, writes draft requests and exports timetable results. |
 | `ConstraintTest` | Exercises representative conflict and valid-placement cases. |
 
@@ -24,7 +24,7 @@ The Java 21 application runs as a console program. `Main` routes each menu choic
 
 ## 2. Automatic scheduling
 
-The scheduler creates theory and lab sessions from the course durations. Sessions with mandatory fixed times take priority, followed by longer sessions, larger groups and session ID. For each session, the scheduler considers suitable room and time combinations, discards hard-constraint violations and compares soft warning counts. It keeps the first valid candidate among equal scores. If no room meets type and capacity it records `NO ROOM`. If suitable rooms exist but no placement passes the checks, it records `CONSTRAINT`.
+The scheduler creates theory and lab sessions from the course durations. Sessions with mandatory fixed times take priority. The scheduler then orders sessions by decreasing duration, decreasing student count and course code, with theory before the same course’s lab when those priorities tie. For each session, the scheduler considers suitable room and time combinations, discards hard-constraint violations and compares soft warning counts. The count includes unmet instructor hours, preferred time and room requests, and an unmet theory-before-lab preference unless an exception allows the reverse order. The order is checked when the corresponding session is already assigned. The scheduler keeps the first valid candidate among equal scores. If no room meets type and capacity it records `NO ROOM`. If suitable rooms exist but no placement passes the checks, it records `CONSTRAINT`.
 
 ![Final scheduling flowchart](final-scheduling-flowchart.png)
 
@@ -37,4 +37,4 @@ The scheduler creates theory and lab sessions from the course durations. Session
 
 ## 4. Verification and limitations
 
-See [Final Project Report](../Final-Project-Report.md) for the test matrix and output examples. The greedy scheduler does not backtrack to reconsider prior placements. Advanced preferences and full warning handling remain open. Earlier design: [SDD v2](SDD-v2.pdf).
+See [Final Project Report](../Final-Project-Report.md) for the test matrix and output examples. The greedy scheduler does not backtrack to reconsider prior placements. Reducing gaps in student timetables (SC-03) remains outside candidate ranking. Earlier design: [SDD v2](SDD-v2.pdf).

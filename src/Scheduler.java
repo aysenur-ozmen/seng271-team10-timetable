@@ -13,6 +13,7 @@ public class Scheduler {
     public Timetable generate(List<Course> courses, List<Room> rooms) {
 
         Timetable timetable = new Timetable();
+        timetable.setRequests(requests);
         List<Session> sessions = new ArrayList<>();
 
         for (Course course : courses) {
@@ -34,7 +35,8 @@ public class Scheduler {
                                 Comparator.comparingInt(
                                                 (Session s) -> s.getCourse().getStudents())
                                         .reversed())
-                        .thenComparing(Session::getId)
+                        .thenComparing(s -> s.getCourse().getCode())
+                        .thenComparingInt(s -> "Theory".equals(s.getType()) ? 0 : 1)
         );
 
         for (Session session : sessions) {
@@ -75,9 +77,7 @@ public class Scheduler {
                             continue;
                         }
 
-                        int score = checker.softWarnings(
-                                session, slot, room,
-                                timetable, null).size();
+                        int score = checker.candidateWarningCount(session, slot, room, timetable);
 
                         if (score < bestScore) {
                             bestScore = score;
@@ -100,6 +100,7 @@ public class Scheduler {
             }
         }
 
+        timetable.refreshWarnings();
         return timetable;
     }
 

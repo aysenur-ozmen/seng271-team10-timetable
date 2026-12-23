@@ -1,8 +1,10 @@
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
 public class ConstraintChecker {
 
+    private static final String[] DAYS = {"Mon", "Tue", "Wed", "Thu", "Fri"};
     private List<SpecialRequest> requests = new ArrayList<>();
 
     public void setRequests(List<SpecialRequest> requests) {
@@ -69,20 +71,9 @@ public class ConstraintChecker {
                 continue;
             }
 
-            if ("FIXED_TIME".equals(request.getType())) {
-
-                String[] days = {"Mon", "Tue", "Wed", "Thu", "Fri"};
-
-                String actual = String.format(
-                        "%s:%02d-%02d",
-                        days[t.getDay()],
-                        t.getStartHour(),
-                        t.endHour()
-                );
-
-                if (!actual.equals(request.getValue())) {
-                    violations.add("HC-08: Fixed time required");
-                }
+            if ("FIXED_TIME".equals(request.getType())
+                    && !matchesFixedTime(t, request)) {
+                violations.add("HC-08: Fixed time required");
             }
 
             if ("SPECIFIC_ROOM".equals(request.getType())
@@ -100,6 +91,24 @@ public class ConstraintChecker {
             Timetable tt, Session ignored) {
 
         List<String> warnings = new ArrayList<>();
+
+        if ("Laboratory".equals(s.getType()) && labPrecedesTheory(s, t, tt, ignored)) {
+            warnings.add("SC-01: Laboratory scheduled before theory");
+        }
+
+        for (SpecialRequest request : requests) {
+            if (!"PREFERRED".equalsIgnoreCase(request.getClassification())
+                    || !request.appliesTo(s)) {
+                continue;
+            }
+
+            if ("FIXED_TIME".equals(request.getType()) && !matchesFixedTime(t, request)) {
+                warnings.add("Preferred time not met: " + request.getValue());
+            }
+            if ("SPECIFIC_ROOM".equals(request.getType()) && !r.getId().equals(request.getValue())) {
+                warnings.add("Preferred room not met: " + request.getValue());
+            }
+        }
 
         List<TimeSlot> preferred =
                 s.getCourse().getInstructor().getPreferred();
@@ -123,5 +132,47 @@ public class ConstraintChecker {
         }
 
         return warnings;
+    }
+
+    public int candidateWarningCount(Session session, TimeSlot slot, Room room, Timetable timetable) {
+        int count = softWarnings(session, slot, room, timetable, null).size();
+        // When the lab is already assigned, consider its warning while choosing the theory slot.
+        if ("Theory".equals(session.getType()) && labPrecedesTheory(session, slot, timetable, null)) {
+            count++;
+        }
+        return count;
+    }
+
+    private boolean matchesFixedTime(TimeSlot slot, SpecialRequest request) {
+        int day = slot.getDay();
+        return day >= 0 && day < DAYS.length
+                && request.getValue().equals(String.format(Locale.ROOT, "%s:%02d-%02d",
+                DAYS[day], slot.getStartHour(), slot.endHour()));
+    }
+
+    private boolean labPrecedesTheory(Session session, TimeSlot slot, Timetable timetable, Session ignored) {
+        boolean exceptionAllowed = requests.stream().anyMatch(request ->
+                "LAB_BEFORE_THEORY".equals(request.getType())
+                        && "ALLOW".equals(request.getValue())
+                        && "EXCEPTION".equals(request.getClassification())
+                        && request.appliesTo(session));
+        if (exceptionAllowed) {
+            return false;
+        }
+
+        boolean placingLab = "Laboratory".equals(session.getType());
+        String partnerType = placingLab ? "Theory" : "Laboratory";
+        for (Session other : timetable.getScheduled()) {
+            if (other == ignored || other.getCourse() != session.getCourse()
+                    || !partnerType.equals(other.getType()) || other.getSlot() == null) {
+                continue;
+            }
+
+            TimeSlot lab = placingLab ? slot : other.getSlot();
+            TimeSlot theory = placingLab ? other.getSlot() : slot;
+            return lab.getDay() < theory.getDay()
+                    || (lab.getDay() == theory.getDay() && lab.getStartHour() < theory.endHour());
+        }
+        return false;
     }
 }

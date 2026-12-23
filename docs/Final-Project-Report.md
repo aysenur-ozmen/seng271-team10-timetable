@@ -2,7 +2,7 @@
 
 **SENG 271 · Team 10 · Final Project Report**  
 Ayşenur Özmen and Irmak Nayır  
-Verified source snapshot: `44daf0dc2066ee2a5a5fbf50df7690276633b2ee`
+Verification covers the source included with this report.
 
 ## 1. Purpose and scope
 
@@ -21,7 +21,7 @@ The Java console application generates a weekly course timetable from department
 | 8 | Display all four year groups and export the timetable, unassigned sessions and available warnings. |
 | 0 | Exit the application. |
 
-The timetable uses Monday to Friday, from 09:00 to 17:00. An assignment must fit the session duration, room capacity and room type. It must respect instructor and room availability, mandatory fixed times and specific rooms, and avoid room, instructor and year-group overlaps. Instructor preferred hours influence candidate ranking.
+The timetable uses Monday to Friday, from 09:00 to 17:00. An assignment must fit the session duration, room capacity and room type. It must respect instructor and room availability, mandatory fixed times and specific rooms, and avoid room, instructor and year-group overlaps. Instructor preferred hours, requested times and rooms, and theory-before-laboratory order influence candidate ranking. A course-specific exception can allow a laboratory to precede theory.
 
 ## 3. Final design
 
@@ -31,7 +31,7 @@ The timetable uses Monday to Friday, from 09:00 to 17:00. An assignment must fit
 
 ### Scheduling algorithm
 
-The greedy scheduler handles mandatory fixed-time sessions first. It then orders sessions by decreasing duration, decreasing student count and session ID. For each session, it considers room and time combinations. It rejects candidates that violate hard constraints, then selects the valid candidate with the fewest soft warnings. The first candidate wins a tie. A session remains unassigned with `NO ROOM` if no room meets its capacity and type, or with `CONSTRAINT` if suitable rooms exist but all placements violate constraints.
+The greedy scheduler handles mandatory fixed-time sessions first. It then orders sessions by decreasing duration, decreasing student count and course code, with theory before the same course’s lab when those priorities tie. For each session, it considers room and time combinations. It rejects candidates that violate hard constraints, then selects the valid candidate with the fewest soft warnings. The first candidate wins a tie. The scheduler considers the order of theory and laboratory when evaluating whichever session is placed second. It reports unmet preferences after generation and refreshes them after a manual change. A session remains unassigned with `NO ROOM` if no room meets its capacity and type, or with `CONSTRAINT` if suitable rooms exist but all placements violate constraints.
 
 ![Final scheduling flowchart](design/final-scheduling-flowchart.png)
 
@@ -51,12 +51,23 @@ Compiled with Java 21. All seven cases in `ConstraintTest` passed, covering a va
 | Request a classroom for `TEST101-T` | Display and save a draft | Draft written to `output/classroom-request-TEST101-T.txt` | Pass |
 | Export the test timetable | Save all year groups and the unassigned session | Export contains Years 1–4 and `TEST101-T: NO ROOM` | Pass |
 
+The following additional scenarios were run through the console menus with small input datasets.
+
+| Scenario | Expected result | Observed result | Status |
+|---|---|---|---|
+| Prefer Tuesday 10:00–12:00 and room A102 | Select the preferred combination when valid | Both preferences met | Pass |
+| Prefer Tuesday and A102, with a mandatory Monday time and insufficient A102 capacity | Keep the mandatory time, use another room and report both unmet preferences | Monday 09:00 in A101, with both warnings in menu 4 and the export | Pass |
+| Theory fixed at Monday 09:00–11:00 | Put the lab after theory when feasible | Lab placed Monday 11:00–14:00 | Pass |
+| Lab fixed at Monday 12:00–15:00 | Put theory before the already scheduled lab when feasible | Theory placed Monday 09:00–11:00 | Pass |
+| Lab fixed at Monday 09:00–12:00 | Keep a valid placement and report the unmet order preference | Theory followed the lab and menu 4 showed one SC-01 warning. Removing theory cleared it. | Pass |
+| Permit lab before theory for the same course | Accept the order without an SC-01 warning | Lab preceded theory and SC-01 was absent | Pass |
+
 Sample outputs: [timetable export](../output/timetable-results.txt) and [classroom request draft](../output/classroom-request-TEST101-T.txt).
 
 ## 5. Limitations
 
 - The greedy scheduler does not revisit previous assignments to search for a better overall timetable.
-- Soft checks cover instructor preferred hours. Preferred fixed-time and room requests and lab-before-theory scheduling are not fully implemented. Warning recalculation currently runs after manual changes.
+- Reducing gaps in student timetables (SC-03) remains outside candidate ranking.
 - Classroom requests are written as drafts. The application does not send email.
 
 ## 6. Running and demonstrating
@@ -65,4 +76,4 @@ Use Java 21 and launch `Main` from the project root so the relative input and ou
 
 ## 7. Contribution and assistance
 
-The Git history records separate commits for manual moves and removal, and for classroom request drafts and timetable export. The team should use its contribution statement to describe the actual implementation and testing work. ChatGPT assisted with implementation guidance, troubleshooting and drafting this report.
+The Git history records separate commits for manual moves and removal, and for classroom request drafts and timetable export. The team should use its contribution statement to describe the actual implementation and testing work. ChatGPT assisted with implementation guidance, troubleshooting, report drafting, and the implementation and verification of the scheduling preference changes.
