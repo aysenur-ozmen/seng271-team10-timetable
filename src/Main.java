@@ -85,6 +85,8 @@ public class Main {
                     moveAssignment(scanner);
                     break;
                 case "6":
+                    removeAssignment(scanner);
+                    break;
                 case "7":
                 case "8":
                     System.out.println("Not implemented yet.");
@@ -151,7 +153,26 @@ public class Main {
         System.out.println("Assignment moved successfully.");
         writer.showYear(timetable, session.getCourse().getYear());
     }
+    private void removeAssignment(Scanner scanner) {
+        if (timetable == null) {
+            System.out.println("Please generate a timetable first.");
+            return;
+        }
 
+        writer.showAll(timetable);
+        System.out.print("Session ID to remove: ");
+        String id = scanner.nextLine().trim();
+
+        for (Session session : timetable.getScheduled()) {
+            if (session.getId().equalsIgnoreCase(id)) {
+                timetable.remove(session);
+                System.out.println("Assignment removed successfully.");
+                return;
+            }
+        }
+
+        System.out.println("Assigned session not found.");
+    }
     public void generateTimetable() {
 
         if (loader.getCourses().isEmpty()) {
