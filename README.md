@@ -90,3 +90,7 @@ Capacity test dataset (`test-data`):
 ChatGPT assisted with code development, documentation,
 explanations and troubleshooting. Both members review,
 test and take responsibility for the submitted work.
+
+## Demo Video
+
+[Watch the Team 10 Final Demo](./Team10-Demo.mp4)
